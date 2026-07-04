@@ -37,11 +37,10 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"log"
 	"net/http"
 	"strings"
 	"time"
-
-	"github.com/anshumanra/clog"
 )
 
 const (
@@ -65,20 +64,20 @@ func main() {
 	flag.IntVar(&listenerPort, "p", listenerPortDeault, "The port at which the load balancer server will listen.")
 	flag.Var(&serverAddrs, "b", "One of more target server addresses")
 	flag.Parse()
-	clog.Infof("Flags succesfully parsed: port=%d, addresses=%s", listenerPort, serverAddrs)
+	log.Printf("Flags successfully parsed: port=%d, addresses=%s", listenerPort, serverAddrs)
 
 	// Step 2: Initialize the pool of target servers
-	clog.Info("Creating a new load balancer server pool...")
+	log.Println("Creating a new load balancer server pool...")
 	pool, err = NewServerPool(serverAddrs)
 	if err != nil {
-		clog.FatalErr(err)
+		log.Fatal(err)
 	}
-	clog.Infof("Load balancer server pool created.")
+	log.Println("Creating a new load balancer server pool...")
 
 	// Step 3: Run the listener server
 	err = startListener(listenerPort)
 	if err != nil {
-		clog.FatalErr(err)
+		log.Fatal(err)
 	}
 }
 
@@ -92,7 +91,7 @@ func startListener(port int) error {
 		ReadTimeout: listenerReadTimeout,
 		Handler:     http.HandlerFunc(listenerHandler),
 	}
-	clog.Infof("Staring the server: %d", port)
+	log.Printf("Starting the server: %d", port)
 	return server.ListenAndServe()
 }
 
@@ -108,7 +107,7 @@ func listenerHandler(w http.ResponseWriter, req *http.Request) {
 		return
 	}
 
-	clog.Debug("Forwarding request to the target server...")
+	log.Println("Forwarding request to the target server...")
 
 	proxyRequestToTarget(w, req, target)
 
@@ -134,7 +133,7 @@ func proxyRequestToTarget(w http.ResponseWriter, req *http.Request, target *Targ
 	// use a different server.
 	if resp.StatusCode == http.StatusInternalServerError {
 		// This means the server is down! Degrade and try again
-		clog.Warning("The target server returned a 500, which means it is unhealthy...")
+	log.Println("Target server returned HTTP 500. Marking it unhealthy...")
 		target.Degrade()
 		listenerHandler(w, req)
 		return

@@ -4,10 +4,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"log"
 	"sync"
 	"time"
-
-	"github.com/anshumanra/clog"
 )
 
 // ServerPool is the primary data structure of this application. It holds an array of all the
@@ -90,7 +89,7 @@ func (pool *ServerPool) RunHealthCheck() {
 	for _, server := range pool.Servers {
 		err := server.RefreshHealthStatus()
 		if err != nil {
-			clog.Errorf("There was an error updating the health for server: %s\n%s", server.Address, err)
+	log.Printf("Error updating health for server %s: %v", server.Address, err)
 		}
 	}
 }
@@ -102,7 +101,7 @@ func (pool *ServerPool) GetTargetServer(algo func(*ServerPool) (int, error)) (*T
 		return nil, err
 	}
 
-	clog.Debugf("RoundRobin server selected: %d", index)
+log.Printf("RoundRobin selected server index: %d", index)
 
 	return pool.Servers[index], nil
 }
@@ -128,7 +127,7 @@ func RoundRobin(pool *ServerPool) (int, error) {
 		pool.IncrementCurrentIndex()
 		cnt++
 	}
-	clog.Warn("No healthy servers found")
+	log.Println("No healthy servers found")
 	return -1, ErrNoHealthyServer
 }
 

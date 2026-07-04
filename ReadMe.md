@@ -14,7 +14,7 @@ The project comes with a makefile that simplifies the process of building, runni
 
 * **_Golang_**: You need have Golang (>= 1.10) installed on your system. You can install it by following the instructions from [Go official website](https://golang.org/).
 
-* **_Dependencies_**: This package is a go module so it can automatically install the required dependencies. Currently, it only depends on an excellent colored logging package, [Clog](https://github.com/teejays/clog).
+* **_Dependencies_**: This package is a go module so it can automatically install the required dependencies. Currently, it only depends on an excellent colored logging package.
 
 #### Build
 
@@ -82,11 +82,9 @@ This implementation can potentially be optimized if I can categorize healthy and
 I was able to add a simple benchmarking function to test requests to the load balancer server.
 ![Benchmark Output](https://i.imgur.com/EjMtChV.png)
 
-**_Profiling_**: A 30sec CPU profile for the load-balancer under moderate load looks okay. It seems like that there are no clear bottlenecks in the code. The diagram is shown below and can also be accessed [here](https://imgur.com/a/Qadz6ZD).
-
-![30sec CPU Profile](https://i.imgur.com/9gRIVt7.png)
+**_Profiling_**: A 30sec CPU profile for the load-balancer under moderate load looks okay. It seems like that there are no clear bottlenecks in the code. The diagram is shown below and can also be accessed [here](#).
 
 It will be interesting to see how the graph looks like extremely high load. If I had a little more time, I would've set up a testing profile in JMeter to better load test.
 
 ## Contact
-For any issues, please feel free to reach out to me at anshumanra@groww.in.
+For any issues, please feel free to reach out to me at anshumanraj2003@gmail.com.

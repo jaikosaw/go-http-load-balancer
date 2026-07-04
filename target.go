@@ -5,12 +5,11 @@ import (
 	"errors"
 	"fmt"
 	"io/ioutil"
+	"log"
 	"net/http"
 	"net/url"
 	"strings"
 	"time"
-
-	"github.com/anshumanra/clog"
 )
 
 // HealthEndpoint is the backend server endpoint that provides the health status information
@@ -93,10 +92,10 @@ func (s *TargetServer) Degrade() {
 // SetStatus sets the health to status.
 func (s *TargetServer) SetStatus(status HealthStatus) {
 	if status == StatusDegraded && s.Health == StatusHealthy {
-		clog.Warningf("A server is being unhealthy: %s", s.Address)
+		log.Printf("Server marked unhealthy: %s", s.Address)
 	}
 	if status == StatusHealthy && s.Health == StatusDegraded {
-		clog.Noticef("A server is being marked healthy: %s", s.Address)
+		log.Printf("Server marked healthy: %s", s.Address)
 	}
 	s.Health = status
 	s.HealthUpdated = time.Now()
@@ -148,7 +147,7 @@ func getHealthStatusFromResponse(hr HealthResponse) (HealthStatus, error) {
 
 	status, ok := m[hr.State]
 	if !ok {
-		clog.Warningf("Status field in the health response is invalid: %s", hr.State)
+		log.Printf("Invalid health status received: %s", hr.State)
 		return StatusDegraded, ErrInvalidStatusInHealthResponse
 	}
 

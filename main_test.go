@@ -9,8 +9,6 @@ import (
 	"sync"
 	"testing"
 	"time"
-
-	"github.com/anshumanra/clog"
 )
 
 var targetPorts = []int{9000, 9001, 9002, 9003, 9004, 9005}
@@ -25,8 +23,7 @@ func init() {
 		serverAddrs = append(serverAddrs, fmt.Sprintf("http://localhost:%d", p))
 	}
 
-	// Supress logging level
-	clog.LogLevel = 4
+	
 
 	// Start the servers
 	err := startTargetServers()
